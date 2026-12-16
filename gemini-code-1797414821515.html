@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আমার অল-ইন-ওয়ান টুলবক্স</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- লগইন এবং রেজিস্টার সেকশন -->
+    <div id="auth-container" class="container">
+        <div class="auth-box">
+            <h2 id="auth-title">লগইন করুন</h2>
+            <input type="text" id="username" placeholder="ইউজারনেম দিন" required>
+            <input type="password" id="password" placeholder="পাসওয়ার্ড দিন" required>
+            <button id="auth-btn" onclick="handleAuth()">লগইন</button>
+            <p id="toggle-text">অ্যাকাউন্ট নেই? <span onclick="toggleAuthMode()">রেজিস্টার করুন</span></p>
+            <p id="auth-error" class="error-msg"></p>
+        </div>
+    </div>
+
+    <!-- মূল ড্যাশবোর্ড (লগইন করার পর দেখা যাবে) -->
+    <div id="dashboard-container" class="hidden">
+        <header>
+            <h1>আমার ওয়েবসাইট</h1>
+            <div class="user-info">
+                <span id="welcome-user">স্বাগতম!</span>
+                <button onclick="logout()" class="logout-btn">লগআউট</button>
+            </div>
+        </header>
+
+        <main>
+            <!-- টুলস মেনু বা কার্ড এখানে অটোমেটিক লোড হবে -->
+            <div id="tools-grid" class="tools-grid"></div>
+
+            <!-- নির্বাচিত টুলটি এখানে ওপেন হবে -->
+            <div id="tool-viewer" class="tool-viewer hidden">
+                <button onclick="closeTool()" class="back-btn">← সব টুলসে ফিরে যান</button>
+                <iframe id="tool-frame" src="" frameborder="0"></iframe>
+            </div>
+        </main>
+    </div>
+
+    <script src="tools.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
